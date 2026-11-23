@@ -8,7 +8,7 @@
 | **СЕМЕСТР** | 5 семестр, 2026/2027 учебный год |
 
 Ссылка на материал:
-https://gitverse.ru/dgimatdinov/DevOps_2026/content/master/DEV_12.md
+https://gitverse.ru/dgimatdinov/DevOps_2026/content/master/DEV_12_KR_3.md
 
 ---
 
