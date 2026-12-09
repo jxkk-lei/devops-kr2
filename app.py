@@ -1,3 +1,4 @@
+# KR2: Аббасов
 import os
 import socket
 
