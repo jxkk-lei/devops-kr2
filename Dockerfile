@@ -1,9 +1,21 @@
-FROM python:latest
+
+FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY . .
-RUN pip install -r requirements.txt
+# Установка зависимостей с использованием Docker cache
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 8000
-CMD gunicorn --bind 127.0.0.1:8000 app:app
+# Создание непривилегированного пользователя
+RUN useradd --create-home --uid 10001 appuser
+
+# Копирование исходников
+COPY --chown=appuser:appuser . .
+
+# Запуск от непривилегированного пользователя
+USER appuser
+
+EXPOSE 8001
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8001", "app:app"]
